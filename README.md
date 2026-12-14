@@ -37,6 +37,14 @@ no compose, no features). It works with any devcontainer-capable editor:
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Adding a New Year
+
+1. Run `pnpm generate-new-year <YYYY>` (e.g. `pnpm generate-new-year 2026`). This scaffolds `data/desserts/<YYYY>.ts` and regenerates `data/desserts/index.ts`, making the new year current — the landing redirect, year navigation, and headings all follow automatically.
+1. Fill in the dessert entries in the new file (it contains a commented-out example entry).
+1. Add the 3D models to `public/static/models/<YYYY>/<slug>/` and point each entry's `model.path` at its `.gltf`.
+
+No component or page changes are needed.
+
 ## Next.js Resources
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.

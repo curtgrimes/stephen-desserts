@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "generate-new-year": "node scripts/generate-new-year.mjs"
   },
   "dependencies": {
     "eslint-plugin-tailwindcss": "^4.4.0",
