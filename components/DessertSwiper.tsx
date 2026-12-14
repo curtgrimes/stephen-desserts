@@ -11,10 +11,6 @@ import SwiperClass from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Swiper, SwiperSlide } from "swiper/react";
-import tailwindConfig from "tailwind.config.js";
-import resolveConfig from "tailwindcss/resolveConfig";
-
-const tailwind = resolveConfig(tailwindConfig);
 
 export default function DessertSwiper() {
   const router = useRouter();
@@ -63,10 +59,10 @@ export default function DessertSwiper() {
   return (
     <div
       key="dessertSwiper"
-      className="flex h-[100svh] items-center py-1"
+      className="flex h-svh items-center py-1"
       style={
         {
-          "--swiper-pagination-color": tailwind.theme.colors["amber"][700],
+          "--swiper-pagination-color": "var(--color-amber-700)",
         } as React.CSSProperties
       }
     >
@@ -93,7 +89,7 @@ export default function DessertSwiper() {
         onSlideChange={onSlideChange}
         initialSlide={getCardIndex(currentDessertSlug)}
         centeredSlides={true}
-        className="h-full w-full"
+        className="size-full"
       >
         <SwiperSlide key="introduction">
           <IntroductionCard

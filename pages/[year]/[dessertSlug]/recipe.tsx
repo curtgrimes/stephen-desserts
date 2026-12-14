@@ -31,7 +31,7 @@ export default function RecipePage() {
               className="flex items-center"
               onClick={() => window.print()}
             >
-              <PrintIcon className="mr-1 h-5 w-5" /> Print
+              <PrintIcon className="mr-1 size-5" /> Print
             </button>
             <button
               className="ml-auto"
@@ -41,7 +41,7 @@ export default function RecipePage() {
                   : router.push(backPath)
               }
             >
-              <CloseIcon className="h-7 w-7" />
+              <CloseIcon className="size-7" />
             </button>
           </div>
           {loading ? (

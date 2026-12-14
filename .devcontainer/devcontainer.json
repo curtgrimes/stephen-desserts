@@ -7,10 +7,19 @@
   "image": "node:22-bookworm",
   // pnpm comes from Corepack via the pinned "packageManager" field in package.json
   "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  // Self-heal on every container start: node_modules is bind-mounted and can
+  // end up holding binaries for another platform (e.g. installed from a macOS
+  // host). Tailwind v4 / Turbopack pull native deps (lightningcss, oxide, swc),
+  // so a mismatch breaks all CSS. This is a ~1-2s no-op when already in sync.
+  "postStartCommand": "pnpm install --frozen-lockfile",
   // Auto-forwarded to the host when the container is ready (Next.js dev server)
   "forwardPorts": [
     3000
   ],
+  // Next.js 16 collects anonymous telemetry by default; opted out.
+  "containerEnv": {
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
   "customizations": {
     "vscode": {
       // .vscode/extensions.json recommendations don't apply inside the container;

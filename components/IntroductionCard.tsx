@@ -16,10 +16,10 @@ export default function IntroductionCard({ onNavigateToFirstDessert, year }) {
 
   return (
     <div className="mb-10 flex w-full flex-col items-center justify-center">
-      <div className="relative flex h-full w-full flex-col items-center justify-center rounded-3xl bg-amber-800/10 p-10 text-center shadow-inner">
+      <div className="relative flex size-full flex-col items-center justify-center rounded-3xl bg-amber-800/10 p-10 text-center shadow-inner">
         {Number(year) === currentYear ? (
           <>
-            <p className="text-xs font-black uppercase tracking-veryWide">
+            <p className="text-xs font-black tracking-veryWide uppercase">
               December {year}
             </p>
             <h1 className="text-2xl text-amber-600">
@@ -27,7 +27,7 @@ export default function IntroductionCard({ onNavigateToFirstDessert, year }) {
               <br /> Made Just for You
             </h1>
             <SnowflakeIcon className="my-2 hidden text-5xl text-amber-800 sm:block" />
-            <p className="font-bold text-amber-800 text-opacity-80">
+            <p className="font-bold text-amber-800/80">
               Learn more about the desserts Stephen has made for you this
               Christmas season. And if you really like one of them, feel free to
               grab the recipe!
@@ -43,7 +43,7 @@ export default function IntroductionCard({ onNavigateToFirstDessert, year }) {
                 onClick={onNavigateToFirstDessert}
                 className="button flex max-w-full items-center rounded px-4 sm:px-14"
               >
-                <span className="mb-1 mr-2">Continue</span>
+                <span className="mr-2 mb-1">Continue</span>
                 <FaChevronRight />
               </button>
             </p>
@@ -60,7 +60,7 @@ export default function IntroductionCard({ onNavigateToFirstDessert, year }) {
               className="button flex items-center gap-1 p-2 text-sm"
             >
               <FaChevronLeft />
-              <span className="mb-0.5 mr-2">
+              <span className="mr-2 mb-0.5">
                 Back to this year&apos;s desserts
               </span>
             </Link>

@@ -14,7 +14,7 @@ export default function IntroductionCard() {
     return Number(router.query.year) !== year && (
       <Link
         href={`/${year}/${desserts[0]?.slug}`}
-        className="button h-full w-full bg-amber-200/30 text-lg"
+        className="button size-full bg-amber-200/30 text-lg"
       >
         {
           currentYear === year ?
