@@ -41,3 +41,7 @@ yarn-error.log*
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Tool caches (corepack, pnpm, ...) that can leak into the repo when tools
+# run with an unusual HOME/CWD, e.g. sandboxes or CI.
+.cache/
