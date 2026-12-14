@@ -5,6 +5,9 @@
 /.pnp
 .pnp.js
 
+# pnpm content-addressable store (local cache, safe to delete)
+.pnpm-store/
+
 # testing
 /coverage
 

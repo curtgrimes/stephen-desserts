@@ -1,0 +1,23 @@
+{
+  // Image-based config for MythreyaK/open-remote-devcontainer (VSCodium).
+  // Deliberately no compose, no features, no runArgs: smaller attack surface.
+  "name": "stephen-desserts",
+  // node:22-bookworm ships curl, tar, pgrep (procps), xargs, flock and timeout,
+  // which the devcontainer server needs inside the container.
+  "image": "node:22-bookworm",
+  // pnpm comes from Corepack via the pinned "packageManager" field in package.json
+  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  // Auto-forwarded to the host when the container is ready (Next.js dev server)
+  "forwardPorts": [
+    3000
+  ],
+  "customizations": {
+    "vscode": {
+      // .vscode/extensions.json recommendations don't apply inside the container;
+      // list them here instead. Resolved against Open VSX in VSCodium.
+      "extensions": [
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

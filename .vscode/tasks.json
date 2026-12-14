@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Starts the Next.js dev server in its own dedicated terminal so you can
+      // watch its output and stop it (trash-can icon, or Terminal > Terminate Task).
+      // Run via: Command Palette (⇧⌘P) > "Tasks: Run Task..." > "dev: start"
+      "label": "dev: start",
+      "type": "shell",
+      "command": "pnpm dev",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      // Trivial background problem matcher: tells the task system this task
+      // never "finishes", so it stays manageable instead of being marked done.
+      "problemMatcher": {
+        "owner": "next-dev",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "."
+        },
+        "pattern": [{ "regexp": "^$", "file": 1, "location": 2, "message": 3 }]
+      }
+    },
+    {
+      // Kills the dev server if its terminal was closed without stopping it,
+      // or if a stray `next-server` process is holding port 3000.
+      // (node:22-bookworm ships pkill via procps.)
+      "label": "dev: stop",
+      "type": "shell",
+      "command": "pkill -f 'next dev' || true; pkill -f 'next-server' || true; echo 'dev server stopped'",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      }
+    }
+  ]
+}
