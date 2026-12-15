@@ -2,11 +2,12 @@
   // Image-based config for MythreyaK/open-remote-devcontainer (VSCodium).
   // Deliberately no compose, no features, no runArgs: smaller attack surface.
   "name": "stephen-desserts",
-  // node:22-bookworm ships curl, tar, pgrep (procps), xargs, flock and timeout,
+  // node:26-bookworm ships curl, tar, pgrep (procps), xargs, flock and timeout,
   // which the devcontainer server needs inside the container.
-  "image": "node:22-bookworm",
-  // pnpm comes from Corepack via the pinned "packageManager" field in package.json
-  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "image": "node:26-bookworm",
+  // Node 25+ no longer bundles Corepack, so install it standalone; pnpm itself
+  // comes from the pinned "packageManager" field in package.json.
+  "postCreateCommand": "npm install -g corepack && corepack enable && pnpm install --frozen-lockfile",
   // Self-heal on every container start: node_modules is bind-mounted and can
   // end up holding binaries for another platform (e.g. installed from a macOS
   // host). Tailwind v4 / Turbopack pull native deps (lightningcss, oxide, swc),
