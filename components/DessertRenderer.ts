@@ -68,6 +68,11 @@ export class DessertRenderer {
 
   destroy() {
     this.pause();
+    // Tear down controls and remove the canvas so no listeners outlive this
+    // instance: a stale handler firing against the removed element would
+    // release pointer capture the element no longer holds.
+    this.controls?.dispose();
+    this.renderer?.domElement.remove();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     this.renderer = null;
@@ -103,6 +108,16 @@ export class DessertRenderer {
 
   private initializeControls() {
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    // Firefox throws NotFoundError when pointer capture is released for a
+    // pointer the element no longer holds (OrbitControls calls
+    // releasePointerCapture unguarded after pointercancel or context loss);
+    // Chrome ignores it silently. Guarding keeps that stale-capture state
+    // from surfacing as an uncaught runtime error.
+    const canvas = this.renderer.domElement;
+    const releasePointerCapture = canvas.releasePointerCapture.bind(canvas);
+    canvas.releasePointerCapture = (pointerId: number) => {
+      if (canvas.hasPointerCapture(pointerId)) releasePointerCapture(pointerId);
+    };
     this.controls.target.set(0, this.dessert.model.cameraYPosition || 0.25, 0);
     this.controls.update();
     this.controls.enableRotate = true;
