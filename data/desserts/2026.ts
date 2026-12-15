@@ -8,8 +8,6 @@ export default [
       "Rich and creamy with a cool peppermint finish, these chocolate-covered truffles capture the excitement of Christmas morning, like discovering a favorite sweet tucked into a stocking. Every bite brings a little extra magic to the holiday season.",
     model: {
       path: "/static/models/2026/peppermint-oreo-truffles/peppermint-oreo-truffles.gltf",
-      // Starting values calibrated against the 2025 models' effective on-screen
-      // size (median ~7.7 world units wide); tune by eye in the viewer.
       scale: 140,
       rotation: {
         x: 0,
@@ -62,8 +60,6 @@ export default [
       "Soft and chewy with tart little bursts of cranberry, these cookies bring to mind a peaceful Christmas morning, when the tree is glowing, the kitchen is warm, and something delicious is waiting fresh from the oven.",
     model: {
       path: "/static/models/2026/white-chocolate-cranberry-cookie/white-chocolate-cranberry-cookie.gltf",
-      // Same calibration basis as Dessert 1: ~7.7 effective world units wide,
-      // cameraYPosition at half the effective height.
       scale: 127,
       rotation: {
         x: 0,
@@ -115,8 +111,6 @@ export default [
       "Soft, buttery, and bright with fresh lemon, these cookies bring a little sunshine to the winter season, like watching golden morning light spill across a snowy windowsill. Every bite offers a refreshing sweetness amid the holiday treats.",
     model: {
       path: "/static/models/2026/lemon-sugar-cookie/lemon-sugar-cookie.gltf",
-      // Same calibration basis as the others: ~7.7 effective world units wide,
-      // cameraYPosition at half the effective height.
       scale: 140,
       rotation: {
         x: 0,
@@ -166,8 +160,6 @@ export default [
       "Soft and tender with a rich peanut butter center, these cookies pair two beloved flavors in one irresistible holiday treat. Like a little surprise waiting beneath the wrapping paper, the chocolatey center makes every bite special.",
     model: {
       path: "/static/models/2026/peanut-butter-cup-cookie/peanut-butter-cup-cookie.gltf",
-      // Same calibration basis as the others: ~7.7 effective world units wide,
-      // cameraYPosition at half the effective height.
       scale: 143,
       rotation: {
         x: 0,
@@ -219,8 +211,6 @@ export default [
       "Soft, chewy, and full of warming holiday spice, these molasses cookies bring the cozy comfort of Christmas baking with a bright touch of orange. Their fragrant aroma evokes memories of holiday kitchens filled with the scents of the season.",
     model: {
       path: "/static/models/2026/molasses-spice-cookie-with-orange-essence/molasses-spice-cookie-with-orange-essence.gltf",
-      // Same calibration basis as the others: ~7.7 effective world units wide,
-      // cameraYPosition following the flat-cookie pattern (tuned to 0).
       scale: 120,
       rotation: {
         x: 0,
@@ -279,10 +269,8 @@ export default [
     description:
       "Crispy, chewy, and covered in a rich chocolatey topping, these treats bring back the excitement of holiday gatherings, when the dessert table is crowded and everyone has a favorite sweet to sneak. Their irresistible crunch makes sharing impossible.",
     model: {
-      path: "/static/models/2026/molasses-spice-cookie-with-orange-essence/molasses-spice-cookie-with-orange-essence.gltf",
-      // Same calibration basis as the others: ~7.7 effective world units wide,
-      // cameraYPosition following the flat-cookie pattern (tuned to 0).
-      scale: 120,
+      path: "/static/models/2026/scotcheroos/scotcheroos.gltf",
+      scale: 105,
       rotation: {
         x: 0,
         y: 0,
