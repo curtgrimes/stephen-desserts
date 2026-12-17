@@ -3,11 +3,13 @@ import { MutableRefObject } from "react";
 import {
   Cache,
   Group,
+  HemisphereLight,
   MathUtils,
   PerspectiveCamera,
   PMREMGenerator,
   Scene,
   SRGBColorSpace,
+  WebGLRenderTarget,
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -33,6 +35,8 @@ export class DessertRenderer {
 
   public initialized: boolean = false;
   private paused: boolean = false;
+  private contextLost: boolean = false;
+  private environmentTarget: WebGLRenderTarget | null = null;
   private doInitialSpin: boolean = true;
 
   constructor(
@@ -71,10 +75,18 @@ export class DessertRenderer {
     // Tear down controls and remove the canvas so no listeners outlive this
     // instance: a stale handler firing against the removed element would
     // release pointer capture the element no longer holds.
+    const canvas = this.renderer?.domElement;
+    canvas?.removeEventListener("webglcontextlost", this.handleContextLost);
+    canvas?.removeEventListener(
+      "webglcontextrestored",
+      this.handleContextRestored
+    );
     this.controls?.dispose();
     this.renderer?.domElement.remove();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
+    this.environmentTarget?.dispose();
+    this.environmentTarget = null;
     this.renderer = null;
   }
 
@@ -88,17 +100,63 @@ export class DessertRenderer {
       powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = SRGBColorSpace;
+
+    // Track context loss ourselves so the render loop stops against a dead
+    // context and can rebuild what doesn't survive a restore.
+    const canvas = this.renderer.domElement;
+    canvas.addEventListener("webglcontextlost", this.handleContextLost);
+    canvas.addEventListener(
+      "webglcontextrestored",
+      this.handleContextRestored
+    );
   }
+
+  // three.js's internal listener already calls preventDefault() on context
+  // loss, which is what lets the browser fire webglcontextrestored. We just
+  // stop rendering into the dead context until then.
+  private handleContextLost = () => {
+    this.contextLost = true;
+  };
+
+  private handleContextRestored = () => {
+    if (!this.renderer) {
+      // Destroyed while the context was lost; nothing to restore into.
+      return;
+    }
+    // Geometry and textures are re-uploaded automatically by three.js on the
+    // next render, but render-target content (the environment map below)
+    // does not survive context loss and must be regenerated.
+    this.generateEnvironment();
+    this.contextLost = false;
+    if (!this.paused) {
+      // The render loop stopped when the context was lost; restart it
+      // without touching `paused`, which may reflect a deliberate pause.
+      this.animate();
+    }
+  };
 
   private initializeScene() {
     this.scene = new Scene();
     this.scene.background = null;
 
+    // Safety net: all other illumination comes from the environment map, so
+    // if it ever fails to generate the materials would render pure black.
+    // This dim hemisphere light keeps the model visible instead.
+    this.scene.add(new HemisphereLight(0xffffff, 0x777777, 0.5));
+
+    this.generateEnvironment();
+  }
+
+  private generateEnvironment() {
+    const room = new RoomEnvironment();
     const pmremGenerator = new PMREMGenerator(this.renderer);
-    this.scene.environment = pmremGenerator.fromScene(
-      new RoomEnvironment(),
-      0.04
-    ).texture;
+    this.environmentTarget?.dispose();
+    this.environmentTarget = pmremGenerator.fromScene(room, 0.04);
+    this.scene.environment = this.environmentTarget.texture;
+    // dispose() frees the generator's internal materials and temporary
+    // targets only; the generated environment texture belongs to us.
+    pmremGenerator.dispose();
+    room.dispose();
   }
 
   private initializeCamera() {
@@ -178,7 +236,9 @@ export class DessertRenderer {
       return;
     }
 
-    if (this.paused) {
+    if (this.paused || this.contextLost) {
+      // A lost context stops the loop until webglcontextrestored fires;
+      // a deliberate pause waits for resume().
       return;
     }
 
